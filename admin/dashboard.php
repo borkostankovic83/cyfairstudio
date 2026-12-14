@@ -22,6 +22,12 @@ $currentUsername = $_SESSION['admin']; ?>
 
 <main class="container section" style="padding:90px 0;background:var(--color-background);">
     <h1>Admin Dashboard</h1>
+
+    <div class="admin-quick-actions">
+        <a class="button button-dark" href="create_invoice.php">Create invoice <span aria-hidden="true">↗</span></a>
+        <a class="button invoice-secondary-action" href="invoices.php">View invoices</a>
+        <a class="button invoice-secondary-action" href="pricing.php">Edit pricing</a>
+    </div>
     
     <?php if ($currentUserId !== null): ?>
     <a href="edit_profile.php?id=<?=htmlspecialchars($currentUserId)?>" style="padding:12px 18px;border:1px solid #d0d6db;background:#fff;border-radius:4px;text-decoration:none;font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;">✏️ Edit Profile</a>

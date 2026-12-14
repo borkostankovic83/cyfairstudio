@@ -1,3 +1,4 @@
 vendor/
 error.log
 *.log
+cyfairstudio_config.php

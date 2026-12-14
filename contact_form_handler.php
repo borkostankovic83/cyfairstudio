@@ -4,16 +4,44 @@ ini_set('display_errors', 0);
 ini_set('log_errors', 1);
 ini_set('error_log', __DIR__ . DIRECTORY_SEPARATOR . 'error.log');
 
-$configPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'cyfairstudio_config.php';
+$configuredPath = getenv('CYFAIRSTUDIO_CONFIG');
+$configPaths = array_filter([
+    is_string($configuredPath) && $configuredPath !== '' ? $configuredPath : null,
+    __DIR__ . DIRECTORY_SEPARATOR . 'cyfairstudio_config.php',
+    dirname(__DIR__) . DIRECTORY_SEPARATOR . 'cyfairstudio_config.php',
+]);
+$configPath = null;
+foreach ($configPaths as $candidate) {
+    if (is_file($candidate)) {
+        $configPath = $candidate;
+        break;
+    }
+}
 $autoloadPath = __DIR__ . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR . 'autoload.php';
+
+header('Content-Type: text/plain; charset=utf-8');
+
+if ($configPath === null) {
+    error_log(
+        'Missing cyfairstudio_config.php. Copy cyfairstudio_config.example.php beside contact_form_handler.php.'
+    );
+    http_response_code(500);
+    echo 'The contact form is not configured yet. Please contact the site owner directly.';
+    exit;
+}
+if (!is_file($autoloadPath)) {
+    error_log('Missing Composer autoload.php. Run "composer install" in the website directory.');
+    http_response_code(500);
+    echo 'The contact form is temporarily unavailable. Please try again later.';
+    exit;
+}
 
 require_once $configPath;
 require_once $autoloadPath;
+require_once __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'pricing.php';
 
 use PHPMailer\PHPMailer\Exception as PHPMailerException;
 use PHPMailer\PHPMailer\PHPMailer;
-
-header('Content-Type: text/plain; charset=utf-8');
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     http_response_code(405);
@@ -25,6 +53,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 $name = is_string($_POST['name'] ?? null) ? trim($_POST['name']) : '';
 $email = is_string($_POST['email'] ?? null) ? trim($_POST['email']) : '';
 $message = is_string($_POST['message'] ?? null) ? trim($_POST['message']) : '';
+$submittedPlan = is_string($_POST['plan'] ?? null) ? trim($_POST['plan']) : '';
+$allowedPlans = array_column(loadPricing()['plans'], 'name');
+$plan = in_array($submittedPlan, $allowedPlans, true) ? $submittedPlan : '';
 
 if ($name === '' || $email === '' || $message === '') {
     http_response_code(400);
@@ -37,6 +68,8 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     echo 'Please enter a valid email address.';
     exit;
 }
+
+$storedMessage = ($plan !== '' ? "Package interest: {$plan}\n\n" : '') . $message;
 
 try {
     $pdo = new PDO(
@@ -62,7 +95,7 @@ try {
     $stmt->execute([
         ':name' => $name,
         ':email' => $email,
-        ':message' => $message,
+        ':message' => $storedMessage,
     ]);
 } catch (PDOException $e) {
     error_log('Contact form database error: ' . $e->getMessage());
@@ -103,7 +136,7 @@ try {
 
     $safeName = htmlspecialchars($name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $safeEmail = htmlspecialchars($email, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-    $safeMessage = nl2br(htmlspecialchars($message, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
+    $safeMessage = nl2br(htmlspecialchars($storedMessage, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
     $replyUrl = 'mailto:' . rawurlencode($email);
     $receivedAt = date('F j, Y \a\t g:i A');
 
@@ -168,7 +201,7 @@ HTML;
         . "Name: {$name}\n"
         . "Email: {$email}\n"
         . "Received: {$receivedAt}\n\n"
-        . "Message:\n{$message}";
+        . "Message:\n{$storedMessage}";
 
     $mail->send();
     echo 'Thank you for contacting us! Your message has been sent.';
