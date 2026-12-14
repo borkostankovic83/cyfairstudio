@@ -44,6 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin Login - CyFair Studio</title>
+    <link rel="icon" href="../assets/images/favicon-admin.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body style="min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--color-background);">
