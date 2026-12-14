@@ -1,0 +1,14 @@
+
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/cyfathjf/public_html/
+    - /bin/cp -R admin "$DEPLOYPATH"
+    - /bin/cp -R assets "$DEPLOYPATH"
+    - /bin/cp -R data "$DEPLOYPATH"
+    - /bin/cp -R includes "$DEPLOYPATH"
+    - /bin/cp index.php "$DEPLOYPATH"
+    - /bin/cp pricing.php "$DEPLOYPATH"
+    - /bin/cp contact_form_handler.php "$DEPLOYPATH"
+    - /bin/cp composer.json "$DEPLOYPATH"
+    - /bin/cp composer.lock "$DEPLOYPATH"
