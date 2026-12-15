@@ -4,8 +4,8 @@
         "base_url": "",
         "default_og_image": "assets/images/cyfair-social-card.jpg",
         "search_console_verification": "",
-        "ga4_measurement_id": "",
-        "analytics_enabled": false
+        "ga4_measurement_id": "G-DJ9ZEN5P2Y",
+        "analytics_enabled": true
     },
     "pages": {
         "home": {
