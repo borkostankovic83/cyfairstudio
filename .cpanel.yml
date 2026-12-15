@@ -1,0 +1,21 @@
+
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/cyfathjf/public_html/
+    - /bin/cp -R admin "$DEPLOYPATH"
+    - /bin/cp -R assets "$DEPLOYPATH"
+    - /bin/cp -R includes "$DEPLOYPATH"
+    - /bin/mkdir -p "$DEPLOYPATH/data"
+    - /bin/cp data/pricing.json "$DEPLOYPATH/data/pricing.json"
+    - /bin/cp -n data/seo.json "$DEPLOYPATH/data/seo.json"
+    - /bin/cp .htaccess "$DEPLOYPATH"
+    - /bin/cp index.php "$DEPLOYPATH"
+    - /bin/cp pricing.php "$DEPLOYPATH"
+    - /bin/cp 404.php "$DEPLOYPATH"
+    - /bin/cp robots.php "$DEPLOYPATH"
+    - /bin/cp sitemap.php "$DEPLOYPATH"
+    - /bin/cp cyfairstudio_config.example.php "$DEPLOYPATH"
+    - /bin/cp contact_form_handler.php "$DEPLOYPATH"
+    - /bin/cp composer.json "$DEPLOYPATH"
+    - /bin/cp composer.lock "$DEPLOYPATH"

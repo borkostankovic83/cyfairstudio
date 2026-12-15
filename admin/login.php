@@ -1,5 +1,7 @@
 <?php
 session_start();
+header('X-Robots-Tag: noindex, nofollow');
+header('Cache-Control: no-store, private');
 
 $configPath = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'cyfairstudio_config.php';
 require_once $configPath;
@@ -44,11 +46,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin Login - CyFair Studio</title>
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="icon" href="../assets/images/favicon-admin.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body style="min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--color-background);">
 <main style="width:min(420px,100%);padding:38px;background:#fff;border-radius:14px;box-shadow:0 20px 55px rgba(38,59,54,.16);">
-    <img src="../assets/images/cyfairstudio-logo.png" alt="CyFair Studio" style="display:block;width:100%;max-width:190px;height:auto;margin:-12px auto 16px;">
+    <img src="../assets/images/cyfairstudio-logo-web.png" alt="CyFair Web Studio logo" width="900" height="300" style="display:block;width:100%;max-width:190px;height:auto;margin:-12px auto 16px;">
     <h1 style="margin:8px 0 28px;font-size:35px;letter-spacing:-1.5px;">Admin login</h1>
     <?php foreach ($errors as $error): ?>
         <p style="padding:12px;background:#fff0ec;color:#a8442d;border-radius:6px;"><?=htmlspecialchars($error, ENT_QUOTES, 'UTF-8')?></p>

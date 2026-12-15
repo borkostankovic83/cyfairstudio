@@ -57,3 +57,14 @@ const year = document.querySelector('#year');
 if (year) {
     year.textContent = new Date().getFullYear();
 }
+
+const planSelect = document.querySelector('#plan');
+const requestedPlan = new URLSearchParams(window.location.search).get('plan');
+if (planSelect && requestedPlan) {
+    const matchingOption = Array.from(planSelect.options).find(
+        (option) => option.value.toLowerCase() === requestedPlan.toLowerCase()
+    );
+    if (matchingOption) {
+        planSelect.value = matchingOption.value;
+    }
+}
