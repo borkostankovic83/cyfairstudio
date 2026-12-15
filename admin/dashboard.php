@@ -27,6 +27,7 @@ $currentUsername = $_SESSION['admin']; ?>
         <a class="button button-dark" href="create_invoice.php">Create invoice <span aria-hidden="true">↗</span></a>
         <a class="button invoice-secondary-action" href="invoices.php">View invoices</a>
         <a class="button invoice-secondary-action" href="pricing.php">Edit pricing</a>
+        <a class="button invoice-secondary-action" href="seo.php">Manage SEO</a>
     </div>
     
     <?php if ($currentUserId !== null): ?>

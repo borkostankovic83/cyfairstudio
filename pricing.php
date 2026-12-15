@@ -1,6 +1,8 @@
 <?php
 
 require_once __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'pricing.php';
+require_once __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'seo.php';
+seoEnforceCanonicalRequest('pricing');
 $pricing = loadPricing();
 
 function e(string $value): string
@@ -13,9 +15,9 @@ function e(string $value): string
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Clear, practical website design packages for small businesses from CyFair Web Studio.">
     <meta name="theme-color" content="#0A1F44">
-    <title>Website Pricing | CyFair Web Studio</title>
+    <?php renderSeoHead('pricing'); ?>
+    <?php renderAnalytics(); ?>
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +29,7 @@ function e(string $value): string
     <header class="site-header">
         <div class="container header-inner">
             <a class="brand" href="index.php" aria-label="CyFair Web Studio home">
-                <img class="site-logo" src="assets/images/cyfairstudio-logo-light.png" alt="CyFair Studio - Creative Development">
+                <img class="site-logo" src="assets/images/cyfairstudio-logo-light-web.png" alt="CyFair Web Studio logo" width="900" height="300">
             </a>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
                 <span></span><span></span>
@@ -92,7 +94,7 @@ function e(string $value): string
 
     <footer>
         <div class="container footer-inner">
-            <a class="footer-brand" href="index.php"><img class="footer-logo" src="assets/images/cyfairstudio-logo-light.png" alt="CyFair Studio - Creative Development"></a>
+            <a class="footer-brand" href="index.php"><img class="footer-logo" src="assets/images/cyfairstudio-logo-light-web.png" alt="CyFair Web Studio logo" width="900" height="300" loading="lazy"></a>
             <p>Good ideas start with a hello.</p>
             <a href="index.php#contact">Start a project ↗</a>
         </div>

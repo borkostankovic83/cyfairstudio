@@ -1,0 +1,34 @@
+{
+    "settings": {
+        "site_name": "CyFair Web Studio",
+        "base_url": "",
+        "default_og_image": "assets/images/cyfair-social-card.jpg",
+        "search_console_verification": "",
+        "ga4_measurement_id": "",
+        "analytics_enabled": false
+    },
+    "pages": {
+        "home": {
+            "path": "/",
+            "file": "index.php",
+            "title": "CyFair Web Studio | PHP Websites for Small Businesses",
+            "description": "CyFair Web Studio builds clear, mobile-friendly PHP websites for small businesses and local service companies, with personal support from first idea to launch.",
+            "canonical_url": "",
+            "index": true,
+            "og_title": "",
+            "og_description": "",
+            "og_image": ""
+        },
+        "pricing": {
+            "path": "/pricing.php",
+            "file": "pricing.php",
+            "title": "Website Pricing and Packages | CyFair Web Studio",
+            "description": "Explore clear starting prices for one-page, local business, and custom PHP websites, with optional ongoing website care.",
+            "canonical_url": "",
+            "index": true,
+            "og_title": "",
+            "og_description": "",
+            "og_image": ""
+        }
+    }
+}

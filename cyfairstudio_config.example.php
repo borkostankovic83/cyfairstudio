@@ -16,3 +16,7 @@ define('SMTP_FROM', 'hello@example.com');
 define('SMTP_FROM_NAME', 'CyFair Web Studio');
 define('RECIPIENTS', ['hello@example.com']);
 
+// Optional server-level SEO overrides. The admin SEO page is also configurable.
+define('SEO_SITE_URL', '');
+define('SEO_ENVIRONMENT', 'production');
+

@@ -59,7 +59,7 @@ $_SESSION['invoice_status_csrf'] = bin2hex(random_bytes(32));
 
     <article class="invoice-document">
         <header class="invoice-document-header">
-            <img src="../assets/images/cyfairstudio-logo.png" alt="CyFair Studio">
+            <img src="../assets/images/cyfairstudio-logo-web.png" alt="CyFair Web Studio logo" width="900" height="300">
             <div><p>INVOICE</p><strong><?=htmlspecialchars($invoice['invoice_number'], ENT_QUOTES, 'UTF-8')?></strong></div>
         </header>
 
