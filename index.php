@@ -1,5 +1,7 @@
 <?php
-require_once __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'pricing.php';
+require_once __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'pricing_store.php';
+require_once __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'seo.php';
+seoEnforceCanonicalRequest('home');
 $contactPricing = loadPricing();
 ?>
 <!DOCTYPE html>
@@ -7,9 +9,9 @@ $contactPricing = loadPricing();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CyFair Web Studio builds clear, practical PHP websites for small businesses and local service companies.">
     <meta name="theme-color" content="#0A1F44">
-    <title>CyFair Web Studio | Good ideas deserve a great website</title>
+    <?php renderSeoHead('home'); ?>
+    <?php renderAnalytics(); ?>
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +23,7 @@ $contactPricing = loadPricing();
     <header class="site-header">
         <div class="container header-inner">
             <a class="brand" href="#top" aria-label="CyFair Web Studio home">
-                <img class="site-logo" src="assets/images/cyfairstudio-logo-light.png" alt="CyFair Studio - Creative Development">
+                <img class="site-logo" src="assets/images/cyfairstudio-logo-light-web.png" alt="CyFair Web Studio logo" width="900" height="300">
             </a>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
                 <span></span><span></span>
@@ -173,7 +175,7 @@ $contactPricing = loadPricing();
     </main>
     <footer>
         <div class="container footer-inner">
-            <a class="footer-brand" href="#top"><img class="footer-logo" src="assets/images/cyfairstudio-logo-light.png" alt="CyFair Studio - Creative Development"></a>
+            <a class="footer-brand" href="#top"><img class="footer-logo" src="assets/images/cyfairstudio-logo-light-web.png" alt="CyFair Web Studio logo" width="900" height="300" loading="lazy"></a>
             <p>Good ideas start with a hello.</p>
             <a href="#top">Back to top ↑</a>
         </div>

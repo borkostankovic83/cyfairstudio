@@ -1,7 +1,7 @@
 <?php
 
 require_once __DIR__ . DIRECTORY_SEPARATOR . 'navbar.php';
-require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'pricing.php';
+require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'pricing_store.php';
 
 $pricing = loadPricing();
 $errors = [];
@@ -18,20 +18,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     } else {
         try {
             $updatedPricing = validatePricingInput($_POST);
-            $directory = dirname(pricingFilePath());
-            if (!is_dir($directory) && !mkdir($directory, 0755, true) && !is_dir($directory)) {
-                throw new RuntimeException('Could not create the pricing data directory.');
-            }
-
-            $json = json_encode($updatedPricing, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
-            $temporaryPath = tempnam($directory, 'pricing-');
-            if ($temporaryPath === false || file_put_contents($temporaryPath, $json . PHP_EOL, LOCK_EX) === false) {
-                throw new RuntimeException('Could not write the pricing data.');
-            }
-            if (!rename($temporaryPath, pricingFilePath())) {
-                @unlink($temporaryPath);
-                throw new RuntimeException('Could not replace the pricing data.');
-            }
+            savePricing($updatedPricing);
 
             $pricing = $updatedPricing;
             $success = true;
@@ -40,7 +27,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             $errors[] = $exception->getMessage();
         } catch (Throwable $exception) {
             error_log('Pricing save error: ' . $exception->getMessage());
-            $errors[] = 'The pricing page could not be updated. Check that the data directory is writable.';
+            $errors[] = 'The pricing page could not be updated. Check the database connection and try again.';
         }
     }
 }

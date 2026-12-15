@@ -7,6 +7,47 @@ function pricingFilePath(): string
     return dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'pricing.json';
 }
 
+function pricingLoadRuntimeConfig(): void
+{
+    static $loaded = false;
+    if ($loaded) {
+        return;
+    }
+    $loaded = true;
+    $root = dirname(__DIR__);
+    foreach ([$root . DIRECTORY_SEPARATOR . 'cyfairstudio_config.php', dirname($root) . DIRECTORY_SEPARATOR . 'cyfairstudio_config.php'] as $path) {
+        if (is_file($path)) {
+            require_once $path;
+            return;
+        }
+    }
+}
+
+function pricingDatabase(): ?PDO
+{
+    pricingLoadRuntimeConfig();
+    if (!defined('DB_HOST') || !defined('DB_NAME') || !defined('DB_USER') || !defined('DB_PASS')) {
+        return null;
+    }
+
+    $pdo = new PDO(
+        'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4',
+        DB_USER,
+        DB_PASS,
+        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]
+    );
+    $pdo->exec(
+        'CREATE TABLE IF NOT EXISTS pricing_settings (
+            id TINYINT UNSIGNED NOT NULL,
+            settings_json LONGTEXT NOT NULL,
+            updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            PRIMARY KEY (id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4'
+    );
+
+    return $pdo;
+}
+
 function pricingDefaults(): array
 {
     return [
@@ -69,6 +110,32 @@ function pricingDefaults(): array
 
 function loadPricing(): array
 {
+    try {
+        $pdo = pricingDatabase();
+        if ($pdo !== null) {
+            $statement = $pdo->query('SELECT settings_json FROM pricing_settings WHERE id = 1');
+            $stored = $statement->fetchColumn();
+            if (is_string($stored) && $stored !== '') {
+                $pricing = json_decode($stored, true);
+                if (is_array($pricing) && isset($pricing['plans']) && is_array($pricing['plans'])) {
+                    return $pricing;
+                }
+                error_log('Invalid pricing database JSON; using file defaults.');
+            } else {
+                $defaults = loadPricingFile();
+                savePricing($defaults);
+                return $defaults;
+            }
+        }
+    } catch (Throwable $exception) {
+        error_log('Pricing database read failed: ' . $exception->getMessage());
+    }
+
+    return loadPricingFile();
+}
+
+function loadPricingFile(): array
+{
     $path = pricingFilePath();
     if (!is_file($path)) {
         return pricingDefaults();
@@ -82,6 +149,39 @@ function loadPricing(): array
     }
 
     return $pricing;
+}
+
+function savePricing(array $pricing): void
+{
+    $pdo = pricingDatabase();
+    if ($pdo === null) {
+        throw new RuntimeException('Database pricing is not configured.');
+    }
+    $json = json_encode($pricing, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+    $statement = $pdo->prepare(
+        'INSERT INTO pricing_settings (id, settings_json)
+         VALUES (1, :settings_json)
+         ON DUPLICATE KEY UPDATE settings_json = VALUES(settings_json)'
+    );
+    $statement->execute([':settings_json' => $json]);
+}
+
+function pricingModifiedAt(): int
+{
+    try {
+        $pdo = pricingDatabase();
+        if ($pdo !== null) {
+            $updatedAt = (string) $pdo->query('SELECT updated_at FROM pricing_settings WHERE id = 1')->fetchColumn();
+            $timestamp = strtotime($updatedAt);
+            if ($timestamp !== false) {
+                return $timestamp;
+            }
+        }
+    } catch (Throwable $exception) {
+        error_log('Pricing modification time unavailable: ' . $exception->getMessage());
+    }
+
+    return is_file(pricingFilePath()) ? (int) filemtime(pricingFilePath()) : 0;
 }
 
 function validatePricingInput(array $input): array

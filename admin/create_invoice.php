@@ -2,7 +2,7 @@
 
 require_once __DIR__ . DIRECTORY_SEPARATOR . 'navbar.php';
 require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'invoices.php';
-require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'pricing.php';
+require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'pricing_store.php';
 
 $pdo = invoicePdo();
 ensureInvoiceTables($pdo);
@@ -153,7 +153,7 @@ $dueDefault = date('Y-m-d', strtotime('+14 days'));
 
         <section class="invoice-form-section">
             <div class="invoice-section-heading">
-                <div><h2>Line items</h2><p class="invoice-plan-help">Choose a package to fill its description and starting price, or create a custom item. <a href="pricing.php">Update plans</a></p></div>
+                <div><h2>Line items</h2><p class="invoice-plan-help">Choose a package to fill its description and starting price, or create a custom item. <a href="manage_pricing.php">Update plans</a></p></div>
                 <button class="button invoice-add-item" type="button" id="add-item">Add line item</button>
             </div>
             <div id="invoice-items" class="invoice-item-list">
