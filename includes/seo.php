@@ -292,7 +292,7 @@ function seoStructuredData(string $pageKey, array $page): array
                 ['@type' => 'ListItem', 'position' => 2, 'name' => 'Pricing', 'item' => $page['canonical_url']],
             ],
         ];
-        $pricingPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'pricing.php';
+        $pricingPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'pricing_store.php';
         if (is_file($pricingPath)) {
             require_once $pricingPath;
             $pricing = loadPricing();
