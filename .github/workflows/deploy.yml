@@ -49,7 +49,7 @@ jobs:
             -o BatchMode=yes \
             -o StrictHostKeyChecking=yes \
             cyfathjf@premium328.web-hosting.com 'bash -s' <<'REMOTE'
-          set -e
+          set -euo pipefail
 
           REPO="/home/cyfathjf/repositories/cyfairstudio"
 
@@ -62,8 +62,18 @@ jobs:
           git checkout master
           git reset --hard origin/master
 
-          echo "Starting cPanel deployment..."
-          /usr/bin/uapi VersionControlDeployment create repository_root="$REPO"
+          echo "Deployed commit:"
+          git log -1 --oneline
 
-          echo "Deployment request submitted."
+          echo "Starting cPanel deployment..."
+          RESULT=$(/usr/bin/uapi --output=json VersionControlDeployment create repository_root="$REPO")
+
+          echo "$RESULT"
+
+          if ! echo "$RESULT" | grep -q '"status"[[:space:]]*:[[:space:]]*1'; then
+            echo "cPanel deployment request failed."
+            exit 1
+          fi
+
+          echo "cPanel deployment request accepted."
           REMOTE
