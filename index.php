@@ -16,8 +16,8 @@ $contactPricing = loadPricing();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="assets/css/style.css" rel="stylesheet">
-    <script src="assets/js/script.js" defer></script>
+    <link href="assets/css/style.css?v=<?=filemtime(__DIR__ . '/assets/css/style.css')?>" rel="stylesheet">
+    <script src="assets/js/script.js?v=<?=filemtime(__DIR__ . '/assets/js/script.js')?>" defer></script>
 </head>
 <body>
     <header class="site-header">
