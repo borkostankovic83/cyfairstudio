@@ -57,8 +57,19 @@ button, input, select, textarea { font: inherit; }
 .main-nav a:hover { color: var(--color-cyan); }
 .main-nav .nav-contact { padding: 9px 15px; border-radius: 6px; background: var(--color-blue); color: var(--color-white); }
 .main-nav .nav-contact:hover { background: var(--color-deep-blue); color: var(--color-white); }
+.admin-nav-utilities { display: flex; gap: 28px; align-items: center; }
 .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: transparent; padding: 11px; }
 .menu-toggle span { display: block; height: 2px; margin: 5px 0; background: var(--color-white); }
+.admin-account { display: flex; align-items: center; align-self: center; gap: 12px; margin-left: auto; }
+.admin-name {
+    display: inline-block;
+    position: static;
+    color: var(--color-white);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
 
 .hero { padding: 76px 0 0; overflow: hidden; }
 .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 70px; }
@@ -315,6 +326,11 @@ footer { background: var(--color-navy); color: var(--color-white); }
     .main-nav a { color: var(--ink); }
     .site-logo { width: 165px; }
     .main-nav .nav-contact { text-align: center; }
+    .admin-header .admin-nav-utilities { width: 100%; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 16px; }
+    .admin-header .header-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; }
+    .admin-header .admin-account { min-width: 0; margin-left: 0; justify-self: end; align-items: center; flex-wrap: nowrap; transform: none; }
+    .admin-header .main-nav { left: 0; right: 0; }
+    .admin-header .admin-name { display: inline-block; max-width: 110px; overflow: hidden; color: #fff; text-overflow: ellipsis; vertical-align: middle; }
     .hero-grid, .section-heading, .approach-grid, .contact-inner { grid-template-columns: 1fr; gap: 45px; }
     .hero-art { min-height: 470px; }
     .service-grid { grid-template-columns: 1fr; }
