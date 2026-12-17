@@ -63,7 +63,7 @@ jobs:
           git reset --hard origin/master
 
           echo "Starting cPanel deployment..."
-          /usr/local/cpanel/bin/uapi VersionControlDeployment create repository_root="$REPO"
+          /usr/bin/uapi VersionControlDeployment create repository_root="$REPO"
 
           echo "Deployment request submitted."
           REMOTE
