@@ -25,8 +25,8 @@ $currentAdmin = htmlspecialchars((string) $_SESSION['admin'], ENT_QUOTES, 'UTF-8
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <script src="../assets/js/script.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/style.css?v=<?=filemtime(dirname(__DIR__) . '/assets/css/style.css')?>">
+    <script src="../assets/js/script.js?v=<?=filemtime(dirname(__DIR__) . '/assets/js/script.js')?>" defer></script>
 </head>
 <body class="background-canvas">
 <header class="site-header admin-header">

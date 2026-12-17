@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Admin Login - CyFair Studio</title>
     <meta name="robots" content="noindex,nofollow">
     <link rel="icon" href="../assets/images/favicon-admin.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/style.css?v=<?=filemtime(dirname(__DIR__) . '/assets/css/style.css')?>">
 </head>
 <body style="min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--color-background);">
 <main style="width:min(420px,100%);padding:38px;background:#fff;border-radius:14px;box-shadow:0 20px 55px rgba(38,59,54,.16);">
