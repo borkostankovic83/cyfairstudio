@@ -19,6 +19,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Test Namecheap connectivity
+        run: |
+          echo "Testing SSH port 21098..."
+          timeout 10 bash -c \
+            '</dev/tcp/premium328.web-hosting.com/21098' \
+            && echo "Port 21098 reachable" \
+            || echo "Port 21098 unavailable"
+
+          echo "Testing SSH port 22..."
+          timeout 10 bash -c \
+            '</dev/tcp/premium328.web-hosting.com/22' \
+            && echo "Port 22 reachable" \
+            || echo "Port 22 unavailable"
       - name: Configure SSH
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
@@ -41,21 +54,21 @@ jobs:
             -o BatchMode=yes \
             -o StrictHostKeyChecking=yes \
             cyfathjf@premium328.web-hosting.com \
-            'set -e
+            "set -e
 
-            REPO="/home/cyfathjf/repositories/cyfairstudio"
+            REPO=\"/home/cyfathjf/repositories/cyfairstudio\"
 
             cd "$REPO"
 
-            echo "Fetching GitHub changes..."
+            echo \"Fetching GitHub changes...\"
             git fetch origin master
 
-            echo "Updating production branch..."
+            echo \"Updating production branch...\"
             git checkout master
             git reset --hard origin/master
 
-            echo "Starting cPanel deployment..."
-            /usr/local/cpanel/bin/uapi VersionControlDeployment create repository_root="$REPO"
+            echo \"Starting cPanel deployment...\"
+            /usr/local/cpanel/bin/uapi VersionControlDeployment create repository_root=\"$REPO\"
 
-            echo "Deployment request submitted."
-            '
+            echo \"Deployment request submitted.\"
+            "
