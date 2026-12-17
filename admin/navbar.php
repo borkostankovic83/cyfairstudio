@@ -37,6 +37,7 @@ $currentAdmin = htmlspecialchars((string) $_SESSION['admin'], ENT_QUOTES, 'UTF-8
         <nav class="main-nav" id="admin-navigation" aria-label="Admin navigation">
             <a href="dashboard.php">Dashboard</a>
             <a href="invoices.php">Invoices</a>
+            <a href="contacts.php">Contacts</a>
             <a href="manage_pricing.php">Pricing</a>
             <a href="seo.php">SEO</a>
             <a href="add_admin.php">Add Admin</a>
