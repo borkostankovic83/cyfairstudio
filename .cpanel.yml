@@ -3,12 +3,25 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/cyfathjf/public_html/
+    - export REPOPATH=/home/cyfathjf/repositories/cyfairstudio/
+
+    # Install production PHP dependencies
+    - /usr/local/bin/php /home/cyfathjf/composer.phar install --working-dir="$REPOPATH" --no-dev --optimize-autoloader --no-interaction
+
+    # Deploy application directories
     - /bin/cp -R admin "$DEPLOYPATH"
     - /bin/cp -R assets "$DEPLOYPATH"
     - /bin/cp -R includes "$DEPLOYPATH"
+
+    # Deploy application data
     - /bin/mkdir -p "$DEPLOYPATH/data"
     - /bin/cp data/pricing.json "$DEPLOYPATH/data/pricing.json"
     - /bin/cp -n data/seo.json "$DEPLOYPATH/data/seo.json"
+
+    # Deploy Composer dependencies
+    - /bin/cp -R vendor "$DEPLOYPATH"
+
+    # Deploy root application files
     - /bin/cp .htaccess "$DEPLOYPATH"
     - /bin/cp index.php "$DEPLOYPATH"
     - /bin/cp pricing.php "$DEPLOYPATH"
