@@ -1,0 +1,61 @@
+name: Deploy Cyfair Studio
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cyfairstudio-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Namecheap
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Update and deploy website
+        run: |
+          ssh \
+            -i ~/.ssh/id_ed25519 \
+            -p 21098 \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            cyfathjf@premium328.web-hosting.com \
+            'set -e
+
+            REPO="/home/cyfathjf/repositories/cyfairstudio"
+
+            cd "$REPO"
+
+            echo "Fetching GitHub changes..."
+            git fetch origin master
+
+            echo "Updating production branch..."
+            git checkout master
+            git reset --hard origin/master
+
+            echo "Starting cPanel deployment..."
+            /usr/local/cpanel/bin/uapi VersionControlDeployment create repository_root="$REPO"
+
+            echo "Deployment request submitted."
+            '
