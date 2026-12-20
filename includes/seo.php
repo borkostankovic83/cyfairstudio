@@ -243,7 +243,7 @@ function seoRobotsDirective(array $page): string
         : 'noindex,nofollow';
 }
 
-function seoJson(array $value): string
+function seoJson($value): string
 {
     return (string) json_encode(
         $value,
