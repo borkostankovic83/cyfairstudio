@@ -15,7 +15,7 @@ function pricingLoadRuntimeConfig(): void
     }
     $loaded = true;
     $root = dirname(__DIR__);
-    foreach ([$root . DIRECTORY_SEPARATOR . 'cyfairstudio_config.php', dirname($root) . DIRECTORY_SEPARATOR . 'cyfairstudio_config.php'] as $path) {
+    foreach ([dirname($root) . DIRECTORY_SEPARATOR . 'cyfairstudio_config.php', $root . DIRECTORY_SEPARATOR . 'cyfairstudio_config.php'] as $path) {
         if (is_file($path)) {
             require_once $path;
             return;

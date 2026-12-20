@@ -3,6 +3,10 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 
 require_once __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'seo.php';
 seoEnforceCanonicalRequest('home');
 $contactPricing = loadPricing();
+require_once __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'recaptcha.php';
+$recaptchaEnabled = recaptchaIsEnabled();
+$recaptchaSiteKey = recaptchaSiteKey();
+$recaptchaAction = recaptchaAction();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -12,6 +16,9 @@ $contactPricing = loadPricing();
     <meta name="theme-color" content="#0A1F44">
     <?php renderSeoHead('home'); ?>
     <?php renderAnalytics(); ?>
+    <?php if ($recaptchaEnabled): ?>
+        <script src="https://www.google.com/recaptcha/api.js?render=<?=rawurlencode($recaptchaSiteKey)?>" async defer></script>
+    <?php endif; ?>
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -151,7 +158,7 @@ $contactPricing = loadPricing();
                     <h2>Have an idea?<br><em>We're all ears.</em></h2>
                     <p>Tell me a little about what you're working on. I'll reply with a practical next step.</p>
                 </div>
-                <form class="contact-form" action="contact_form_handler.php" method="post">
+                <form class="contact-form" action="contact_form_handler.php" method="post"<?=$recaptchaEnabled ? ' data-recaptcha-site-key="' . htmlspecialchars($recaptchaSiteKey, ENT_QUOTES, 'UTF-8') . '" data-recaptcha-action="' . htmlspecialchars($recaptchaAction, ENT_QUOTES, 'UTF-8') . '"' : ''?>>
                     <label for="name">Your name</label>
                     <input id="name" name="name" type="text" placeholder="What should we call you?" required>
                     <label for="email">Your email</label>
@@ -167,6 +174,9 @@ $contactPricing = loadPricing();
                     </div>
                     <label for="project">What's on your mind?</label>
                     <textarea id="project" name="message" rows="3" placeholder="Tell us a little about your project..." required></textarea>
+                    <?php if ($recaptchaEnabled): ?>
+                        <p class="recaptcha-notice">This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms of Service</a> apply.</p>
+                    <?php endif; ?>
                     <button class="button button-dark" type="submit">Send your idea <span aria-hidden="true">↗</span></button>
                     <p id="contact-result" role="status" aria-live="polite"></p>
                 </form>

@@ -23,7 +23,6 @@ if (contactForm) {
     contactForm.addEventListener('submit', async (event) => {
         event.preventDefault();
         const form = event.currentTarget;
-        const formData = new FormData(form);
         const submitButton = form.querySelector('button[type="submit"]');
         const statusEl = document.getElementById('contact-result');
 
@@ -36,6 +35,25 @@ if (contactForm) {
         submitButton.disabled = true;
 
         try {
+            const recaptchaSiteKey = form.dataset.recaptchaSiteKey;
+            const formData = new FormData(form);
+            if (recaptchaSiteKey) {
+                if (!window.grecaptcha) {
+                    throw new Error('reCAPTCHA did not load.');
+                }
+
+                const token = await new Promise((resolve, reject) => {
+                    window.grecaptcha.ready(() => {
+                        window.grecaptcha
+                            .execute(recaptchaSiteKey, {
+                                action: form.dataset.recaptchaAction || 'contact'
+                            })
+                            .then(resolve, reject);
+                    });
+                });
+                formData.set('recaptcha_token', token);
+            }
+
             const response = await fetch(form.action, {
                 method: 'POST',
                 body: formData
@@ -46,7 +64,7 @@ if (contactForm) {
             }
         } catch (error) {
             console.error(error);
-            statusEl.textContent = 'An error occurred while sending your message.';
+            statusEl.textContent = 'An error occurred while sending your message. Please refresh and try again.';
         } finally {
             submitButton.disabled = false;
         }

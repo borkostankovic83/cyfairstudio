@@ -7,8 +7,8 @@ ini_set('error_log', __DIR__ . DIRECTORY_SEPARATOR . 'error.log');
 $configuredPath = getenv('CYFAIRSTUDIO_CONFIG');
 $configPaths = array_filter([
     is_string($configuredPath) && $configuredPath !== '' ? $configuredPath : null,
-    __DIR__ . DIRECTORY_SEPARATOR . 'cyfairstudio_config.php',
     dirname(__DIR__) . DIRECTORY_SEPARATOR . 'cyfairstudio_config.php',
+    __DIR__ . DIRECTORY_SEPARATOR . 'cyfairstudio_config.php',
 ]);
 $configPath = null;
 foreach ($configPaths as $candidate) {
@@ -23,7 +23,7 @@ header('Content-Type: text/plain; charset=utf-8');
 
 if ($configPath === null) {
     error_log(
-        'Missing cyfairstudio_config.php. Copy cyfairstudio_config.example.php beside contact_form_handler.php.'
+        'Missing cyfairstudio_config.php. Copy cyfairstudio_config.example.php to the parent directory.'
     );
     http_response_code(500);
     echo 'The contact form is not configured yet. Please contact the site owner directly.';
@@ -39,6 +39,7 @@ if (!is_file($autoloadPath)) {
 require_once $configPath;
 require_once $autoloadPath;
 require_once __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'pricing_store.php';
+require_once __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'recaptcha.php';
 
 use PHPMailer\PHPMailer\Exception as PHPMailerException;
 use PHPMailer\PHPMailer\PHPMailer;
@@ -66,6 +67,19 @@ if ($name === '' || $email === '' || $message === '') {
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     http_response_code(400);
     echo 'Please enter a valid email address.';
+    exit;
+}
+
+$recaptchaToken = is_string($_POST['recaptcha_token'] ?? null)
+    ? trim($_POST['recaptcha_token'])
+    : '';
+$recaptchaResult = recaptchaVerifyToken(
+    $recaptchaToken,
+    is_string($_SERVER['REMOTE_ADDR'] ?? null) ? $_SERVER['REMOTE_ADDR'] : ''
+);
+if (empty($recaptchaResult['success'])) {
+    http_response_code(403);
+    echo $recaptchaResult['message'] ?? 'The security check failed. Please try again.';
     exit;
 }
 
